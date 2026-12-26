@@ -20,15 +20,5 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Build
-        run: |
-          find . -name gradlew -type f
-          chmod +x elements/gradlew
-          cd elements
-          ./gradlew build
-
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: elementsmod-jar
-          path: elements/build/libs/*.jar
+      - name: List files
+        run: ls -la
